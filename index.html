@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Valentine 2026</title>
+
+  <style>
+    /* =========================
+       DỄ THAY BACKGROUND Ở ĐÂY
+       ========================= */
+    :root{
+      --bg1: #ff4f9a;
+      --bg2: #ffb3d1;
+      --bg3: #ffe6f0;
+
+      --card: rgba(255,255,255,.82);
+      --cardBorder: rgba(255,255,255,.60);
+      --text: #2a0f1a;
+
+      --yes: #ff2e7a;
+      --shadow: 0 18px 60px rgba(0,0,0,.18);
+
+      /* IG story border */
+      --ig1: #ff2e7a;
+      --ig2: #ffcc4d;
+      --ig3: #a23bff;
+      --glow: rgba(255, 46, 122, .35);
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color: var(--text);
+      background:
+        radial-gradient(1000px 700px at 20% 10%, var(--bg3), transparent 60%),
+        radial-gradient(900px 700px at 85% 25%, rgba(255,255,255,.55), transparent 60%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      overflow:hidden;
+    }
+
+    .overlay{
+      position:fixed; inset:0;
+      background: rgba(255, 240, 248, .08);
+      pointer-events:none;
+    }
+
+    .wrap{
+      height:100%;
+      display:grid;
+      place-items:center;
+      padding:20px;
+      position:relative;
+    }
+
+    .card{
+      width:min(980px, 96vw);
+      min-height:min(620px, 90vh);
+      background: var(--card);
+      border: 1px solid var(--cardBorder);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 34px 28px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .page{ display:none; height:100%; width:100%; }
+    .page.active{ display:block; }
+
+    .title{
+      margin:0 0 14px;
+      font-weight: 900;
+      letter-spacing: .2px;
+      font-size: clamp(22px, 3.2vw, 36px);
+      line-height: 1.15;
+      text-align:center;
+    }
+
+    .question{
+      margin: 8px 0 24px;
+      text-align:center;
+      font-size: clamp(20px, 3.2vw, 34px);
+      font-weight: 900;
+    }
+
+    .btnRow{
+      display:flex;
+      gap:14px;
+      justify-content:center;
+      align-items:center;
+      flex-wrap:wrap;
+      margin-top: 10px;
+    }
+
+    button{
+      appearance:none;
+      border:none;
+      cursor:pointer;
+      padding: 14px 20px;
+      border-radius: 16px;
+      font-weight: 900;
+      font-size: 18px;
+      transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+      box-shadow: 0 10px 24px rgba(0,0,0,.12);
+      user-select:none;
+    }
+    button:active{ transform: translateY(2px) scale(.98); }
+
+    #btnYes{
+      background: linear-gradient(135deg, var(--yes), #ff7ab0);
+      color:white;
+    }
+    #btnYes:hover{ transform: translateY(-1px) scale(1.03); filter:saturate(1.05); }
+
+    #btnNo{
+      position:absolute;
+      background: rgba(0,0,0,.86);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 16px;
+      font-size: 16px;
+      box-shadow: 0 10px 24px rgba(0,0,0,.22);
+    }
+
+    .hint{
+      text-align:center;
+      margin-top: 18px;
+      opacity:.75;
+      font-size: 14px;
+    }
+
+    /* =========================
+       PAGE 2 - IG STORY STYLE
+       ========================= */
+    .page2Inner{
+      height:100%;
+      display:flex;
+      flex-direction: column;
+      align-items:center;
+      justify-content:center;
+      gap: 18px;
+      text-align:center;
+      position:relative;
+      padding: 10px 6px;
+    }
+
+    .bigText{
+      font-size: clamp(24px, 4vw, 44px);
+      font-weight: 950;
+      margin: 0;
+      text-shadow: 0 6px 24px rgba(0,0,0,.12);
+    }
+
+    /* Wrapper tạo border gradient kiểu IG */
+    .storyFrame{
+      width: min(380px, 90%);
+      aspect-ratio: 9 / 16;
+      border-radius: 34px;
+      padding: 4px;                 /* độ dày “viền IG” */
+      background: conic-gradient(from 180deg, var(--ig1), var(--ig2), var(--ig3), var(--ig1));
+      box-shadow:
+        0 30px 70px rgba(0,0,0,.22),
+        0 0 0 1px rgba(255,255,255,.25) inset;
+      position: relative;
+    }
+
+    /* Glow mềm quanh frame */
+    .storyFrame::before{
+      content:"";
+      position:absolute;
+      inset:-14px;
+      border-radius: 44px;
+      background: radial-gradient(circle at 30% 20%, rgba(255,46,122,.35), transparent 55%),
+                  radial-gradient(circle at 70% 80%, rgba(162,59,255,.28), transparent 55%);
+      filter: blur(14px);
+      opacity: .9;
+      z-index: 0;
+      pointer-events:none;
+    }
+
+    /* Phần ảnh thật nằm bên trong */
+    .storyMedia{
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      border-radius: 30px;
+      overflow: hidden;             /* để ảnh ăn theo bo góc */
+      background: transparent;       /* KHÔNG nền trắng */
+    }
+
+    /* Ảnh full khung, bo góc, không viền */
+    #photo{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;            /* full border */
+      object-position: center;
+      display: block;
+      transform: scale(1.02);       /* phủ sát viền hơn tí */
+      transition: transform .35s ease;
+    }
+
+    /* zoom nhẹ kiểu IG */
+    .storyFrame:hover #photo{
+      transform: scale(1.08);
+    }
+
+    /* overlay nhẹ cho “story vibe” */
+    .storyOverlay{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      background:
+        radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,.14), transparent 55%),
+        linear-gradient(to top, rgba(0,0,0,.28), transparent 45%);
+      mix-blend-mode: soft-light;
+    }
+
+    /* caption đặt lên ảnh giống story */
+    .storyCaption{
+      position:absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      color: rgba(255,255,255,.95);
+      font-weight: 900;
+      font-size: 14px;
+      text-align:left;
+      text-shadow: 0 10px 24px rgba(0,0,0,.55);
+      display:flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items:flex-end;
+    }
+    .storyCaption .mini{
+      opacity:.92;
+      font-weight:800;
+      font-size: 12px;
+    }
+
+    .backLink{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.70);
+      border: 1px solid rgba(255,255,255,.75);
+      cursor:pointer;
+      font-weight: 950;
+    }
+    .backLink:hover{ filter: brightness(1.02); }
+
+    .footerNote{
+      position:absolute;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      text-align:center;
+      font-size: 12px;
+      opacity:.55;
+    }
+
+    /* tim bay bay */
+    .heart{
+      position:absolute;
+      font-size: 18px;
+      opacity:.18;
+      animation: floatUp linear forwards;
+      user-select:none;
+      pointer-events:none;
+      filter: blur(.2px);
+    }
+    @keyframes floatUp{
+      from{ transform: translateY(0) translateX(0) scale(1); opacity:.22; }
+      to{ transform: translateY(-120vh) translateX(var(--drift)) scale(1.6); opacity:0; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="overlay"></div>
+
+  <div class="wrap">
+    <div class="card" id="card">
+
+      <!-- PAGE 1 -->
+      <section class="page active" id="page1" aria-label="Trang hỏi đáp">
+        <h1 class="title">
+          Mừng valentine 2026 gửi đến Anh Thư<br />
+          Hãy trả lời câu hỏi:
+        </h1>
+
+        <p class="question">Em có iu anh hong</p>
+
+        <div class="btnRow">
+          <button id="btnYes" type="button">Có</button>
+        </div>
+
+        <p class="hint">Hint: đừng bấm "Không" nhé 😘</p>
+
+        <button id="btnNo" type="button" aria-label="Không">Không</button>
+      </section>
+
+      <!-- PAGE 2 -->
+      <section class="page" id="page2" aria-label="Trang kết quả">
+        <div class="page2Inner">
+          <h2 class="bigText">Chúc em iu Valentine dui dẻ nha 💖</h2>
+
+          <!-- IG story frame -->
+          <div class="storyFrame">
+            <div class="storyMedia">
+              <img id="photo" alt="Ảnh của bạn ở đây" />
+              <div class="storyOverlay"></div>
+
+              <div class="storyCaption">
+                <div>💞 Khôi &amp; Thư</div>
+                <div class="mini">Valentine 2026</div>
+              </div>
+            </div>
+          </div>
+
+          <button class="backLink" id="btnBack" type="button">← Quay lại</button>
+
+          <!-- <div class="footerNote">
+            Tip: ảnh 9:16 sẽ fill full khung, không còn viền trắng.
+          </div> -->
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script>
+    // ========== CẤU HÌNH NHANH ==========
+    // 1) Nếu ảnh cùng folder với file HTML: "photo.jpg"
+    // 2) Nếu ảnh trong folder images: "images/photo.jpg"
+    const PHOTO_URL = "./NIK_2479.jpg";
+
+    // =========================
+    // Điều hướng "cùng file html"
+    // =========================
+    const page1 = document.getElementById("page1");
+    const page2 = document.getElementById("page2");
+    const btnYes = document.getElementById("btnYes");
+    const btnBack = document.getElementById("btnBack");
+
+    function showPage(n){
+      if(n === 1){
+        page1.classList.add("active");
+        page2.classList.remove("active");
+      } else {
+        page1.classList.remove("active");
+        page2.classList.add("active");
+      }
+    }
+
+    btnYes.addEventListener("click", () => {
+      showPage(2);
+      setupPhoto();
+      burstHearts(18);
+    });
+
+    btnBack.addEventListener("click", () => {
+      showPage(1);
+      placeNoButtonRandom(true);
+    });
+
+    // =========================
+    // Load ảnh
+    // =========================
+    const photo = document.getElementById("photo");
+
+    function setupPhoto(){
+      const url = (PHOTO_URL || "").trim();
+      if(!url){
+        // Không có URL thì vẫn show khung story, nhưng ảnh trống
+        photo.removeAttribute("src");
+        return;
+      }
+      photo.src = url;
+
+      // Nếu ảnh lỗi path, show log để bạn bắt nhanh
+      photo.onerror = () => {
+        console.error("Không load được ảnh. Kiểm tra PHOTO_URL:", url);
+      };
+    }
+
+    // =========================
+    // Nút "Không" chạy trốn
+    // =========================
+    const card = document.getElementById("card");
+    const btnNo = document.getElementById("btnNo");
+
+    const PANIC_DISTANCE = 120;
+
+    function clamp(val, min, max){ return Math.max(min, Math.min(max, val)); }
+
+    function placeNoButtonRandom(preferBottomRight = false){
+      const cardRect = card.getBoundingClientRect();
+      const noRect = btnNo.getBoundingClientRect();
+
+      const padding = 18;
+      const minX = padding;
+      const minY = padding;
+      const maxX = cardRect.width - noRect.width - padding;
+      const maxY = cardRect.height - noRect.height - padding;
+
+      let x, y;
+
+      if(preferBottomRight){
+        x = maxX - 20;
+        y = maxY - 20;
+      } else {
+        x = Math.random() * (maxX - minX) + minX;
+        y = Math.random() * (maxY - minY) + minY;
+      }
+
+      btnNo.style.left = `${clamp(x, minX, maxX)}px`;
+      btnNo.style.top  = `${clamp(y, minY, maxY)}px`;
+    }
+
+    window.addEventListener("load", () => placeNoButtonRandom(true));
+    window.addEventListener("resize", () => placeNoButtonRandom(true));
+
+    function distance(ax, ay, bx, by){
+      const dx = ax - bx, dy = ay - by;
+      return Math.sqrt(dx*dx + dy*dy);
+    }
+
+    function maybeEvade(clientX, clientY){
+      if(!page1.classList.contains("active")) return;
+
+      const noRect = btnNo.getBoundingClientRect();
+      const noCenterX = noRect.left + noRect.width / 2;
+      const noCenterY = noRect.top + noRect.height / 2;
+
+      const d = distance(clientX, clientY, noCenterX, noCenterY);
+      if(d < PANIC_DISTANCE){
+        placeNoButtonRandom(false);
+        tinyHeart(clientX, clientY);
+      }
+    }
+
+    card.addEventListener("mousemove", (e) => maybeEvade(e.clientX, e.clientY));
+    btnNo.addEventListener("mouseenter", () => placeNoButtonRandom(false));
+    btnNo.addEventListener("click", (e) => {
+      e.preventDefault();
+      placeNoButtonRandom(false);
+      burstHearts(8);
+    });
+
+    // =========================
+    // Heart effects
+    // =========================
+    const hearts = ["💗","💖","💘","💝","💞","💕","❤️"];
+
+    function spawnHeart(x, y, size = 18){
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+      h.style.left = `${x}px`;
+      h.style.top = `${y}px`;
+      h.style.fontSize = `${size}px`;
+      h.style.setProperty("--drift", `${(Math.random()*120 - 60).toFixed(0)}px`);
+      const duration = (Math.random() * 1.6 + 1.2).toFixed(2);
+      h.style.animationDuration = `${duration}s`;
+
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), (parseFloat(duration) * 1000) + 200);
+    }
+
+    function tinyHeart(clientX, clientY){
+      spawnHeart(clientX, clientY, 16);
+    }
+
+    function burstHearts(n = 12){
+      const rect = card.getBoundingClientRect();
+      for(let i=0;i<n;i++){
+        const x = rect.left + Math.random() * rect.width;
+        const y = rect.top + rect.height + (Math.random() * 30);
+        spawnHeart(x, y, Math.random() > 0.7 ? 22 : 18);
+      }
+    }
+
+    setInterval(() => {
+      const x = Math.random() * window.innerWidth;
+      const y = window.innerHeight + 30;
+      spawnHeart(x, y, 16);
+    }, 900);
+  </script>
+</body>
+</html>
